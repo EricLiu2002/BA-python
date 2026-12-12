@@ -1,0 +1,16 @@
+"A 64-bit signed integer. Used for money amounts in minor units (e.g. 1999 = 19.99)."
+scalar Long
+
+"A calendar date in ISO-8601 format, e.g. 2026-10-05."
+scalar Date
+
+"A UTC timestamp in ISO-8601 format with offset."
+scalar DateTime
+
+"A calendar month in the format YYYY-MM, e.g. 2026-10."
+scalar YearMonth
+
+enum TransactionType {
+    COST
+    EARNING
+}

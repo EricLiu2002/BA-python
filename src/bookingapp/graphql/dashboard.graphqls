@@ -1,0 +1,40 @@
+extend type Query {
+    dashboard(month: YearMonth!): Dashboard!
+    "Totals for the calendar year (1 January to 31 December). The year must be between 1 and 9999."
+    yearSummary(year: Int!): YearSummary!
+}
+
+type Dashboard {
+    month: YearMonth!
+    totalIncomeMinor: Long!
+    totalOutcomeMinor: Long!
+    balanceMinor: Long!
+    "Per (category, type) totals for the month; feeds the pie chart. Costs first, then largest first."
+    byCategory: [CategoryTotal!]!
+}
+
+type YearSummary {
+    year: Int!
+    totalIncomeMinor: Long!
+    totalOutcomeMinor: Long!
+    balanceMinor: Long!
+    "Per (category, type) totals for the year. Costs first, then largest first."
+    byCategory: [CategoryTotal!]!
+    "Twelve entries, January to December, one per month of the year; months with no transactions are all zeros."
+    byMonth: [MonthBalance!]!
+}
+
+"One month's totals within a year summary."
+type MonthBalance {
+    month: YearMonth!
+    totalIncomeMinor: Long!
+    totalOutcomeMinor: Long!
+    "totalIncomeMinor - totalOutcomeMinor; negative when the month overspent."
+    balanceMinor: Long!
+}
+
+type CategoryTotal {
+    category: Category!
+    type: TransactionType!
+    totalMinor: Long!
+}

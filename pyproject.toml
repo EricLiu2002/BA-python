@@ -1,0 +1,29 @@
+[project]
+name = "bookingapp"
+version = "0.1.0"
+description = "BookingApp backend: GraphQL API over a single SQLite ledger file."
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "ariadne>=0.26",
+    "bcrypt>=4.2",
+    "fastapi>=0.115",
+    "python-dotenv>=1.0",
+    "uvicorn>=0.32",
+]
+
+[project.scripts]
+bookingapp = "bookingapp.main:run"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28",
+    "pytest>=8.3",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

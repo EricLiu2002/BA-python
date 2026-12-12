@@ -1,0 +1,45 @@
+extend type Query {
+    """
+    Parses CSV text (date, amount, category[, note] per line) without saving anything.
+    Old Chinese category names are mapped to the current categories. At most 5000 rows.
+    """
+    previewImport(csv: String!): ImportPreview!
+}
+
+extend type Mutation {
+    "Saves all the given transactions, or none of them if any is invalid. At most 5000."
+    importTransactions(input: [TransactionInput!]!): ImportResult!
+}
+
+type ImportPreview {
+    "Every data row of the file, in file order."
+    rows: [ImportRow!]!
+    validCount: Int!
+    invalidCount: Int!
+    "Valid rows that match a transaction already in the ledger."
+    duplicateCount: Int!
+}
+
+type ImportRow {
+    "1-based line number in the file."
+    line: Int!
+    "Null when the date could not be parsed."
+    date: Date
+    "Null when the amount could not be parsed."
+    amountMinor: Long
+    "The category exactly as written in the file."
+    sourceCategory: String!
+    "Null when the category is unknown."
+    category: Category
+    "COST, or EARNING for income categories (IN - ...). Null when the category is unknown."
+    type: TransactionType
+    note: String
+    "Why the row cannot be imported; empty for a valid row."
+    errors: [String!]!
+    "True when the ledger already has a transaction with the same date, amount, category and type."
+    possibleDuplicate: Boolean!
+}
+
+type ImportResult {
+    importedCount: Int!
+}

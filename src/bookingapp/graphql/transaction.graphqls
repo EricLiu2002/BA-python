@@ -1,0 +1,32 @@
+extend type Query {
+    "Transactions dated in the given month, newest first, optionally filtered by type."
+    transactions(month: YearMonth!, type: TransactionType): [Transaction!]!
+    transaction(id: ID!): Transaction
+}
+
+type Mutation {
+    createTransaction(input: TransactionInput!): Transaction!
+    updateTransaction(id: ID!, input: TransactionInput!): Transaction!
+    "Returns true if a transaction was deleted, false if none existed with that id."
+    deleteTransaction(id: ID!): Boolean!
+}
+
+input TransactionInput {
+    type: TransactionType!
+    "Amount in minor units (cents / pence). Must be > 0."
+    amountMinor: Long!
+    date: Date!
+    categoryId: ID!
+    note: String
+}
+
+type Transaction {
+    id: ID!
+    type: TransactionType!
+    amountMinor: Long!
+    date: Date!
+    category: Category!
+    note: String
+    createdAt: DateTime!
+    updatedAt: DateTime!
+}

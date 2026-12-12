@@ -1,0 +1,28 @@
+extend type Query {
+    "Each main cost group's spending in the month against its average over the previous 12 months."
+    spendingAnalysis(month: YearMonth!): SpendingAnalysis!
+}
+
+type SpendingAnalysis {
+    month: YearMonth!
+    "First month of the averaging window (12 months before the requested month)."
+    averageFrom: YearMonth!
+    "Last month of the averaging window (the month before the requested month)."
+    averageTo: YearMonth!
+    "Seven entries, in this order: TR, FO, HO, EN, HE, CL, KI."
+    groups: [GroupAnalysis!]!
+    "All cost categories combined, including any outside the seven groups; group is \"Total\"."
+    total: GroupAnalysis!
+}
+
+"One cost group's month total compared with its monthly average. Costs only."
+type GroupAnalysis {
+    group: String!
+    currentMonthMinor: Long!
+    "Window total divided by 12, rounded to the nearest minor unit (halves up)."
+    monthlyAverageMinor: Long!
+    "currentMonthMinor - monthlyAverageMinor; negative when under the average."
+    differenceMinor: Long!
+    "True only when currentMonthMinor is greater than monthlyAverageMinor."
+    overAverage: Boolean!
+}
