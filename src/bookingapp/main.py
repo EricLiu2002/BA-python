@@ -7,6 +7,7 @@ import logging
 import sys
 from contextlib import asynccontextmanager
 
+import uvicorn
 from ariadne import graphql_sync
 from ariadne.explorer import ExplorerGraphiQL
 from fastapi import FastAPI, Request
