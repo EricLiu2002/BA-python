@@ -1,5 +1,5 @@
 [project]
-name = "bookingapp"
+name = "ba-python"
 version = "0.1.0"
 description = "BookingApp backend: GraphQL API over a single SQLite ledger file."
 requires-python = ">=3.13,<3.14"
@@ -12,7 +12,7 @@ dependencies = [
 ]
 
 [project.scripts]
-bookingapp = "bookingapp.main:run"
+ba-python = "bookingapp.main:run"
 
 [dependency-groups]
 dev = [
