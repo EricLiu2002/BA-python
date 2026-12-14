@@ -1,5 +1,5 @@
 {  
-  "name": "jizhang-api",
+  "name": "ba-python",
   "main": "src/bookingapp/main.py",
   "compatibility_date": "2026-12-10",
   "compatibility_flags": ["python_workers"]
